@@ -1,3 +1,45 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · מאיה ברק אורלוב</title><link rel="icon" href="/favicon.png">
-<style>@font-face{font-family:A;src:url(/m/b132c8475f13.otf)}html,body{margin:0;height:100%;background:#f4f4f2;color:#141414;font-family:A,system-ui,sans-serif}body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px}h1{font-size:clamp(90px,18vw,220px);font-weight:300;margin:0;line-height:.9}p{font-size:20px;margin:0}a{color:inherit;font-size:18px;border-bottom:1.5px solid;text-decoration:none;padding-bottom:2px;margin-top:10px}</style></head>
-<body><h1>404</h1><p>העמוד שחיפשתם לא נמצא</p><p dir="ltr">This page doesn’t exist</p><a href="/">חזרה לאתר · Back home</a></body></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · Maya Barak Orlov</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/czx3xwk.css">
+<style>
+@font-face{font-family:'AnomDB';src:url(/m/944dc2808a75.otf) format('opentype');font-weight:600;font-display:block}
+:root{--bg:#f4f4f3;--ink:#25408f;--fg:#141414}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--ink:#ffffff;--fg:#ecebe8}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,48px);padding:24px;text-align:center;overflow:hidden}
+.word{display:flex;direction:ltr;color:var(--ink);font:600 clamp(96px,22vw,280px)/1 'AnomDB',sans-serif;user-select:none}
+.slot{width:.58em;height:1.05em;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a.home{color:var(--fg);font:400 clamp(16px,1.5vw,18px)/1 'narkiss-tam',system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--fg);border-radius:999px;padding:14px 28px;min-height:48px;display:inline-flex;align-items:center;gap:12px;transition:background .2s,color .2s}
+a.home:hover{background:var(--fg);color:var(--bg)}
+a.home i{font-style:normal;opacity:.35}
+a:focus-visible,.slot:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="word" id="w" role="img" aria-label="404 – אופס – oops"></div>
+<a class="home" href="/">חזרה לאתר <i>|</i> <span dir="ltr">Back to website</span></a>
+<script>
+{
+const WORDS=[['4','0','4','!'],['o','o','p','s'],['ס','פ','ו','א']];
+const w=document.getElementById('w');let cur=0,busy=false;const slotWord=[0,0,0,0];
+const slots=[0,1,2,3].map(i=>{const s=document.createElement('div');s.className='slot';s.tabIndex=0;s.textContent=WORDS[0][i];w.appendChild(s);return s});
+const shuffled=a=>{let r;do{r=a.slice().sort(()=>Math.random()-.5)}while(r.join('')==a.join(''));return r};
+const show=l=>l.forEach((c,i)=>slots[i].textContent=c);
+function next(){if(busy)return;busy=true;cur=(cur+1)%WORDS.length;const t=WORDS[cur];
+  for(let k=0;k<7;k++)setTimeout(()=>show(shuffled(t)),k*90);
+  setTimeout(()=>{show(t);slotWord.fill(cur);busy=false},7*90)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer=setInterval(next,reduce?4000:2000);
+slots.forEach((s,i)=>{const go=()=>{if(busy)return;slotWord[i]=(slotWord[i]+1)%WORDS.length;s.textContent=WORDS[slotWord[i]][i];clearInterval(timer);timer=setInterval(next,3600)};
+  s.addEventListener('pointerdown',go);s.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
+}
+</script>
+</body>
+</html>
