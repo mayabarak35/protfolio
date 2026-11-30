@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maya Barak Orlov</title>
+<title>מאיה ברק אורלוב | מעצבת גרפית ומאיירת</title>
 <link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/czx3xwk.css">
-<meta name="description" content="מאיה ברק אורלוב – מעצבת גרפית ומאיירת. ביום מעצבת, בלילה מאיירת. Maya Barak Orlov – graphic designer &amp; illustrator.">
+<meta name="description" content="מאיה ברק אורלוב, מעצבת גרפית ומאיירת מתל אביב, בוגרת בצלאל, המחלקה לתקשורת חזותית.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mayabarakorlov.com/">
-<meta property="og:title" content="Maya Barak Orlov"><meta property="og:description" content="ביום מעצבת, בלילה מאיירת · Designer by day, illustrator by night">
+<meta property="og:title" content="Maya Barak Orlov"><meta property="og:description" content="Designer by day, illustrator by night.">
 <meta property="og:image" content="https://mayabarakorlov.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f4f4f2">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1971,7 +1971,7 @@ document.querySelectorAll('.soc4 .card,.igp').forEach(function(c,i){c.classList.
 io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll('#menu a[data-t],#rail a[data-t]').forEach(function(a){a.classList.toggle('on',a.dataset.t==e.target.id)});var ra=document.querySelector('#rail a[data-t="'+e.target.id+'"]');if(ra){document.querySelectorAll('#rail a.pop').forEach(function(x){x.classList.remove('pop')});ra.classList.add('pop');clearTimeout(window.pt);window.pt=setTimeout(function(){ra.classList.remove('pop')},1600)}}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section.proj,#cover,#about,#contact').forEach(function(s){io2.observe(s)})}
 $('#mb').onclick=function(){document.body.classList.toggle('mo')};$('#scrim').onclick=function(){document.body.classList.remove('mo')};
-function setLang(l){lang=l;try{localStorage.setItem('l',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l=='he'?'rtl':'ltr';document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l==l)});var A=$('#arch'),ao=A&&A.classList.contains('on'),ac=ao?A._cur:null;render();if(ao){openArch();if(ac!=null&&A._zoom)A._zoom(ac);setTimeout(noOrph,50)}}
+function setLang(l){lang=l;try{localStorage.setItem('l',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l=='he'?'rtl':'ltr';document.title=l=='he'?'מאיה ברק אורלוב | מעצבת גרפית ומאיירת':'Maya Barak Orlov | Graphic Designer & Illustrator';document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l==l)});var A=$('#arch'),ao=A&&A.classList.contains('on'),ac=ao?A._cur:null;render();if(ao){openArch();if(ac!=null&&A._zoom)A._zoom(ac);setTimeout(noOrph,50)}}
 document.querySelectorAll('#lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
 setLang(lang);
 
