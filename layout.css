@@ -35,8 +35,8 @@
   :root{
     --edge: max(20px, 6vw);
     --gap: 8px;
-    --section-space: 80px;
-    --text-block-min: 400px;
+    --section-space: 64px;
+    --text-block-min: 0px;
     --img-max: calc(100svh - 86px);
     --stickers-scale: 1;
     --snap: none;
