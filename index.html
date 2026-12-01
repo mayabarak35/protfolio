@@ -1614,6 +1614,8 @@ body.mo #hbg i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 }
 
 /*30i*/
+:root{--accent:#25408f}html.dark{--accent:#ecebe8}
+.cover h1{color:var(--accent)!important}
 .ai video,.acvi video,.acvi>video,#arch video{box-shadow:none!important;filter:none!important;background:transparent!important}
 .endb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #arch.grab .ai,#arch.grab .ai *{box-shadow:none!important;filter:none!important;transition:none!important}
@@ -1806,7 +1808,7 @@ m=list.length?list.map(mi).join(''):'';
 if((cat=='branding'||cat=='work')&&window.BRD&&BRD.length)m+=BRD.map(function(q){var tt=q[lang];return '<span class="mi"><b>'+esc(tt.title||'')+'</b><small>'+esc((tt.tags||'').split(',')[0].trim())+'</small></span>'}).join('');
 if(!m)m='<span class="soon">'+(lang=='he'?'בקרוב':'Coming soon')+'</span>';
 var open=document.body.classList.contains('mo')&&document.body.dataset.cat==cat;
-var _ph=innerWidth<=700,_u=lang=='he'?['עבודות','אודות','נוספים']:['Work','About','Extras'];$('#menu').innerHTML=(_ph?'<span class="mhd">'+_u[0]+'</span>':'')+'<div class="mlist">'+m+(_ph?'<span class="msep"></span><a href="#" class="mx" data-x="about"><b>'+_u[1]+'</b></a><a href="#" class="mx" data-x="arch"><b>'+_u[2]+'</b></a>':'')+'</div>';$('#menu').querySelectorAll('a.mx').forEach(function(b){b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();document.body.classList.remove('mo');var t=document.querySelector('#hnav button[data-m="'+b.dataset.x+'"]');if(t)t.click()}});
+var _ph=innerWidth<=700,_u=lang=='he'?['עבודות','אודות','נוספים']:['Work','About','Extras'];$('#menu').innerHTML=(_ph?'<span class="mhd">'+_u[0]+'</span>':'')+'<div class="mlist">'+m+(_ph?'<span class="msep"></span><a href="#" class="mx" data-x="arch"><b>'+_u[2]+'</b></a><a href="#" class="mx" data-x="about"><b>'+_u[1]+'</b></a>':'')+'</div>';$('#menu').querySelectorAll('a.mx').forEach(function(b){b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();document.body.classList.remove('mo');var t=document.querySelector('#hnav button[data-m="'+b.dataset.x+'"]');if(t)t.click()}});
 $('#menu').querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('mo')})});
 document.body.dataset.cat=cat;document.body.classList.toggle('mo',!open);document.querySelectorAll('#hnav button').forEach(function(b){b.classList.toggle('on',!open&&b.dataset.m==cat)})}
 function archItem(o,big,i){if(o.t=='booklet')return '<div class="bklt"><img loading="lazy" decoding="async" src="'+o.src+'" alt="" draggable="false"></div>';
@@ -1854,7 +1856,7 @@ function shut(){a.classList.remove('on');document.body.style.overflow=''}
 document.onkeydown=function(e){if(!a.classList.contains('on'))return;var lb=a.querySelector('.alb');if(lb&&lb.classList.contains('on')&&a._step&&(e.key=='ArrowLeft'||e.key=='ArrowRight')){a._step(((e.key=='ArrowRight')!=he)?1:-1);return}if(e.key!='Escape')return;if(lb&&lb.classList.contains('on')){lb.classList.remove('on');lb.querySelector('.lbc').innerHTML=''}};
 document.body.classList.remove('mo');a.classList.add('on');document.body.style.overflow='hidden'}
 function navInit(){var u=lang=='he'?{work:'עבודות',about:'אודות',arch:'נוספים'}:{work:'Work',about:'About',arch:'Extras'};
-$('#hnav').innerHTML=['work','about','arch'].map(function(k){return '<button data-m="'+k+'" data-t="'+u[k]+'">'+u[k]+'</button>'}).join('');
+$('#hnav').innerHTML=['work','arch','about'].map(function(k){return '<button data-m="'+k+'" data-t="'+u[k]+'">'+u[k]+'</button>'}).join('');
 var _hb=$('#hbg');if(_hb)_hb.onclick=function(){openCat('work')};$('#hnav').querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.dataset.m,A=$('#arch');if(A&&k!='arch'&&A.classList.contains('on')){A.classList.remove('on');document.body.style.overflow=''}if(k=='work')openCat('work');else if(k=='arch')openArch();else{document.body.classList.remove('mo');scrollTo({top:0,behavior:'smooth'});var mr=$('#mr'),ex=$('#ex');if(mr&&ex&&!ex.classList.contains('open'))mr.click();if(innerWidth<=700)setTimeout(function(){var ab=$('#about');if(ab)scrollTo({top:ab.getBoundingClientRect().top+scrollY-74,behavior:'smooth'})},380)}}})}
 
 document.addEventListener('click',function(e){if(e.target.closest('.hico')){var A=$('#arch');if(A){A.classList.remove('on');document.body.style.overflow=''}}});

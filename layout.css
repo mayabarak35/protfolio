@@ -43,6 +43,23 @@
   }
 }
 
+/* ---------- צבעים ---------- */
+:root{
+  /* מצב יום */
+  --c-bg: #f4f4f3;               /* רקע */
+  --c-text: #141414;             /* טקסט */
+  --c-text2: #7a746b;            /* טקסט משני (תגיות, שנים) */
+  --c-line: #141414;             /* קווים ומסגרות */
+  --c-accent: #25408f;           /* צבע הדגשה – השם בעמוד הראשי ועמוד האופס */
+
+  /* מצב לילה */
+  --c-bg-night: #0f0f0f;         /* רקע */
+  --c-text-night: #ecebe8;       /* טקסט */
+  --c-text2-night: #8f8f8c;      /* טקסט משני */
+  --c-line-night: #ecebe8;       /* קווים ומסגרות */
+  --c-accent-night: #ecebe8;     /* צבע הדגשה */
+}
+
 /* =========================================================
    מכאן והלאה – לא לשנות
    ========================================================= */
@@ -50,3 +67,7 @@
 .proj .first>.blk{min-height:var(--text-block-min)!important}
 .proj .gal .cell img,.proj .gal video,.proj .first .im>img,.proj .first .im>video{max-height:var(--img-max)!important}
 html{scroll-snap-type:var(--snap)!important}
+
+:root{--bg:var(--c-bg)!important;--fg:var(--c-text)!important;--gr:var(--c-text2)!important;--ln:var(--c-line)!important;--accent:var(--c-accent)}
+html.dark{--bg:var(--c-bg-night)!important;--fg:var(--c-text-night)!important;--gr:var(--c-text2-night)!important;--ln:var(--c-line-night)!important;--accent:var(--c-accent-night)}
+.cover h1{color:var(--accent,var(--fg))}

@@ -6,11 +6,15 @@
 <title>404 · Maya Barak Orlov</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/layout.css">
+<script>if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')</script>
 <link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/czx3xwk.css">
 <style>
 @font-face{font-family:'AnomDB';src:url(/m/944dc2808a75.otf) format('opentype');font-weight:600;font-display:block}
 :root{--bg:#f4f4f3;--ink:#25408f;--fg:#141414}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--ink:#ffffff;--fg:#ecebe8}}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f0f;--ink:#ecebe8;--fg:#ecebe8}}
+:root{--ink:var(--accent,#25408f)}
+html.dark{--bg:#0f0f0f;--fg:#ecebe8;--ink:var(--accent,#ecebe8)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,48px);padding:24px;text-align:center;overflow:hidden}
@@ -32,11 +36,12 @@ const w=document.getElementById('w');let cur=0,busy=false;const slotWord=[0,0,0,
 const slots=[0,1,2,3].map(i=>{const s=document.createElement('div');s.className='slot';s.tabIndex=0;s.textContent=WORDS[0][i];w.appendChild(s);return s});
 const shuffled=a=>{let r;do{r=a.slice().sort(()=>Math.random()-.5)}while(r.join('')==a.join(''));return r};
 const show=l=>l.forEach((c,i)=>slots[i].textContent=c);
-function next(){if(busy)return;busy=true;cur=(cur+1)%WORDS.length;const t=WORDS[cur];
-  for(let k=0;k<7;k++)setTimeout(()=>show(shuffled(t)),k*90);
-  setTimeout(()=>{show(t);slotWord.fill(cur);busy=false},7*90)}
+const GAPS=[45,55,70,90,115,145,185,230];
+function next(){if(busy)return;busy=true;cur=(cur+1)%WORDS.length;const t=WORDS[cur];let at=0;
+  GAPS.forEach(g=>{setTimeout(()=>show(shuffled(t)),at);at+=g});
+  setTimeout(()=>{show(t);slotWord.fill(cur);busy=false},at)}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer=setInterval(next,reduce?4000:2000);
+let timer=setInterval(next,reduce?4000:2400);
 slots.forEach((s,i)=>{const go=()=>{if(busy)return;slotWord[i]=(slotWord[i]+1)%WORDS.length;s.textContent=WORDS[slotWord[i]][i];clearInterval(timer);timer=setInterval(next,3600)};
   s.addEventListener('pointerdown',go);s.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
 }
