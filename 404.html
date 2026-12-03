@@ -50,7 +50,7 @@ slots.forEach((s,i)=>{const go=()=>{if(busy)return;slotWord[i]=(slotWord[i]+1)%W
 #bfl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
 #bfl .b{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:1007/771;will-change:transform;direction:ltr}
 #bfl .b i{position:absolute;inset:0;background-size:100% 100%;animation:var(--s) ease-in-out infinite alternate}
-#bfl .b .ld{background-image:url(/m/bf/ld.webp);transform-origin:42.1% 36.4%;animation-name:bfld;animation-delay:calc(var(--s)*.14)}
+#bfl .b .wld{background-image:url(/m/bf/ld.webp);transform-origin:42.1% 36.4%;animation-name:bfld;animation-delay:calc(var(--s)*.14)}
 #bfl .b .rd{background-image:url(/m/bf/rd.webp);transform-origin:56.4% 37.6%;animation-name:bfrd;animation-delay:calc(var(--s)*.14)}
 #bfl .b .lu{background-image:url(/m/bf/lu.webp);transform-origin:43.2% 20.5%;animation-name:bflu}
 #bfl .b .ru{background-image:url(/m/bf/ru.webp);transform-origin:55.3% 20.5%;animation-name:bfru}
@@ -81,7 +81,7 @@ function sample(){
 }
 function key(){var h=document.getElementById('w');if(!h)return'';var r=h.getBoundingClientRect();return Math.round(r.left)+'|'+Math.round(r.top)+'|'+Math.round(r.width)+'|'+innerWidth}
 /* ---- butterflies ---- */
-function mk(ty,w){var e=document.createElement('div');e.className='b'+(ty==2?' s2':'');e.innerHTML=ty==2?'<i class="sl"></i><i class="sb"></i><i class="sr"></i>':'<i class="ld"></i><i class="rd"></i><i class="lu"></i><i class="ru"></i><i class="bd"></i>';
+function mk(ty,w){var e=document.createElement('div');e.className='b'+(ty==2?' s2':'');e.innerHTML=ty==2?'<i class="sl"></i><i class="sb"></i><i class="sr"></i>':'<i class="wld"></i><i class="rd"></i><i class="lu"></i><i class="ru"></i><i class="bd"></i>';
   e.style.setProperty('--w',w+'px');L.appendChild(e);return e}
 function busy(p,me){for(var i=0;i<B.length;i++){var o=B[i];if(o===me||!o.t)continue;var mm=(o.w+me.w)*.5;if(Math.abs(o.t[0]-p[0])<mm&&Math.abs(o.t[1]-p[1])<mm*.8)return true}return false}
 function pick(b){
