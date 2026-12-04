@@ -7,10 +7,10 @@
 
 /* ---------- מחשב (מעל 1100px) ---------- */
 :root{
-  --edge: max(24px, 8vw);        /* שוליים בצדדים */
+  --edge: max(24px, calc(var(--vwu,1vw) * 8));        /* שוליים בצדדים */
   --blk: 1200px;                 /* רוחב מקסימלי של התוכן */
   --gap: 16px;                   /* רווח בין תמונות בגריד */
-  --section-space: clamp(110px, 11vw, 190px); /* רווח בין עבודה לעבודה */
+  --section-space: clamp(110px, calc(var(--vwu,1vw) * 11), 190px); /* רווח בין עבודה לעבודה */
   --text-block-min: 0px;         /* גובה מינימלי לבלוק הטקסט (0 = לפי הטקסט) */
   --img-max: none;               /* גובה מקסימלי לתמונה (none = בלי הגבלה) */
   --stickers-scale: 1;           /* גודל הסטיקרים (1 = רגיל, 1.2 = גדול ב-20%) */
@@ -20,7 +20,7 @@
 /* ---------- טאבלט (עד 1100px) ---------- */
 @media (max-width: 1100px){
   :root{
-    --edge: max(24px, 8vw);
+    --edge: max(24px, calc(var(--vwu,1vw) * 8));
     --gap: 16px;
     --section-space: 90px;
     --text-block-min: 400px;
@@ -33,7 +33,7 @@
 /* ---------- טלפון (עד 700px) ---------- */
 @media (max-width: 700px){
   :root{
-    --edge: max(20px, 6vw);
+    --edge: max(20px, calc(var(--vwu,1vw) * 6));
     --gap: 8px;
     --section-space: 64px;
     --text-block-min: 0px;
