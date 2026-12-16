@@ -2428,7 +2428,7 @@ function end(){d=null;el.classList.remove('up')}el.addEventListener('pointerup',
 sc:{p:SC,lay:[1,3,1,1],init:function(){var im=document.querySelector('#psc .first .im');if(im)im.innerHTML='<video class="scv" src="m/sclogo.mp4" poster="m/sclogo_poster.jpg" muted loop playsinline autoplay preload="auto"></video>'}}};
 
 window.pmSpread=function(P){if(!P.length)return;var mob=innerWidth<700,G=mob?22:40;
-var ORD=[['04','The Sixteenth Week','tl','01','hm'],['02','03','Happy Birthday, Darwin','sc','A Land Flowing with Milk and Honey'],['Shirat HaGvura','The Dicktators','bz','1440 Littles','Passover Haggadah','05']];
+var ORD=[['04','The Sixteenth Week','tl','01','hm'],['02','03','Happy Birthday, Darwin','Passover Haggadah','A Land Flowing with Milk and Honey'],['Shirat HaGvura','The Dicktators','bz','1440 Littles','sc','05']];
 function key(o){return o?(o.t=='pm'?o.k:((o.en&&(o.en.title||o.en.t))||o.k)):''}
 var rows=ORD.map(function(){return []}),used={};ORD.forEach(function(r,ri){r.forEach(function(k){P.forEach(function(p,i){if(!used[i]&&key(ARCH[i])==k){if(k=='03')p._nos=1;rows[ri].push(p);used[i]=1}})})});
 P.forEach(function(p,i){if(used[i])return;var best=0,bw=1e9;rows.forEach(function(r,ri){var w=r.reduce(function(a,q){return a+q.w},0);if(w<bw){bw=w;best=ri}});rows[best].push(p)});
@@ -2444,7 +2444,7 @@ function mh(A){return Math.max.apply(null,A.map(function(q){return q.h+2*SZ(q)})
 function need(A,B){var m=-1e9;A.forEach(function(q){B.forEach(function(p){[-PW,0,PW].forEach(function(d){if(ov(p,q,d))m=Math.max(m,q.h/2+SZ(q)+p.h/2+SZ(p)+GY)})})});return m>-1e8?m:mh(A)/2+mh(B)/2+GY}
 var cy=[0];for(var ri=1;ri<rows.length;ri++)cy[ri]=cy[ri-1]+need(rows[ri-1],rows[ri]);var PH=rows.length>1?cy[rows.length-1]+need(rows[rows.length-1],rows[0]):mh(rows[0])+GY;
 all.forEach(function(p){p.y=cy[p.ri]-p.h/2});
-if(!mob){var fz=Math.min(1,(innerHeight-110)/(1.55*PH/rows.length));if(fz<1){all.forEach(function(p){p.x*=fz;p.y*=fz;p.w*=fz;p.h*=fz});PW*=fz;PH*=fz}}
+if(false){var fz=1;if(fz<1){all.forEach(function(p){p.x*=fz;p.y*=fz;p.w*=fz;p.h*=fz});PW*=fz;PH*=fz}}
 window._pmPW=PW;window._pmPH=PH};
 function pmBar(){var a=document.getElementById('arch'),lb=a&&a.querySelector('.alb'),v=lb&&lb.querySelector('.acv');var b=lb&&lb.querySelector('.pmbar');if(!lb)return;
 if(!v||lb.dataset.t!='pm'||!lb.classList.contains('on')){if(b)b.style.display='none';return}
