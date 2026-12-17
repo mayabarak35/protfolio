@@ -1626,10 +1626,12 @@ html.lbon #pmfm,body:has(#arch.on) #pmfm,body:not(.pmmo) #pmfm{display:none!impo
 html:not(.dark) :is(#pmmode button,#top .hico)[data-tip]::after,html:not(.dark) .ctip{background:var(--accent)!important;color:var(--bg)!important}
 
 
-html:not(.dark) :is(#lang,#pmmode,#contact .endb .totop,#pmfm button,#pmfl button,#cvlb .cvdl,.alb .lbx,.alb .lba){border-color:var(--accent)!important;color:var(--accent)!important}
+html:not(.dark) :is(#lang,#pmmode,#contact .endb .totop,#pmfm button:not(.on),#pmfl button:not(.on),#cvlb .cvdl,.alb .lbx,.alb .lba,#pmnav button:not(.cur)){border-color:var(--accent)!important;color:var(--accent)!important}
 html:not(.dark) :is(#lang button,#pmmode button){color:color-mix(in srgb,var(--accent) 55%,transparent)!important}
 html:not(.dark) :is(#lang button.on,#pmmode button.on){color:var(--accent)!important}
-html:not(.dark) :is(#pmfm button.on,#pmfl button.on){background:var(--accent)!important;color:var(--bg)!important}
+html:not(.dark) :is(#pmfm button.on,#pmfl button.on,#pmnav button.cur){background:var(--accent)!important;border-color:var(--accent)!important;color:var(--bg)!important}
+html:not(.dark) #pmrail .th,html:not(.dark) .pmbar i{background:var(--accent)!important}
+html:not(.dark) #pmrail .tr,html:not(.dark) .pmbar{background:color-mix(in srgb,var(--accent) 16%,transparent)!important}
 html:not(.dark) :is(#contact .endb .totop,#cvlb .cvdl,#pmfm button,#pmfl button,.alb .lbx,.alb .lba):hover{background:var(--accent)!important;color:var(--bg)!important}
 html:not(.dark) :is(#pmfm,#pmfl) .afll{color:var(--accent)!important}
 
