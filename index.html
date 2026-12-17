@@ -8,7 +8,7 @@
 <meta name="description" content="מאיה ברק אורלוב, מעצבת גרפית ומאיירת מתל אביב, בוגרת בצלאל, המחלקה לתקשורת חזותית.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mayabarakorlov.com/">
 <meta property="og:title" content="Maya Barak Orlov"><meta property="og:description" content="Designer by day, illustrator by night.">
-<meta property="og:image" content="https://mayabarakorlov.com/og.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mayabarakorlov.com/og.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceff2">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://mayabarakorlov.com/">
@@ -2443,13 +2443,13 @@ function end(){d=null;el.classList.remove('up')}el.addEventListener('pointerup',
 sc:{p:SC,lay:[1,3,1,1],init:function(){var im=document.querySelector('#psc .first .im');if(im)im.innerHTML='<video class="scv" src="m/sclogo.mp4" poster="m/sclogo_poster.jpg" muted loop playsinline autoplay preload="auto"></video>'}}};
 
 window.pmSpread=function(P){if(!P.length)return;var mob=innerWidth<700,G=mob?22:40;
-var ORD=[['04','The Sixteenth Week','tl','01','hm'],['02','03','Happy Birthday, Darwin','Passover Haggadah','A Land Flowing with Milk and Honey'],['Shirat HaGvura','The Dicktators','bz','1440 Littles','sc','05']];
+var ORD=[['Happy Birthday, Darwin','The Sixteenth Week','tl','01','hm'],['02','03','04','1440 Littles','The Dicktators'],['Shirat HaGvura','05','bz','Passover Haggadah','sc','A Land Flowing with Milk and Honey']];
 function key(o){return o?(o.t=='pm'?o.k:((o.en&&(o.en.title||o.en.t))||o.k)):''}
-var rows=ORD.map(function(){return []}),used={};ORD.forEach(function(r,ri){r.forEach(function(k){P.forEach(function(p,i){if(!used[i]&&key(ARCH[i])==k){if(k=='03')p._nos=1;rows[ri].push(p);used[i]=1}})})});
+var rows=ORD.map(function(){return []}),used={};ORD.forEach(function(r,ri){r.forEach(function(k){P.forEach(function(p,i){if(!used[i]&&key(ARCH[i])==k){p._k=k;if(k=='04'){p.w*=1.15;p.h*=1.15}if(k=='03'){p._nos=1;p.w*=1.12;p.h*=1.12}rows[ri].push(p);used[i]=1}})})});
 P.forEach(function(p,i){if(used[i])return;var best=0,bw=1e9;rows.forEach(function(r,ri){var w=r.reduce(function(a,q){return a+q.w},0);if(w<bw){bw=w;best=ri}});rows[best].push(p)});
 rows=rows.filter(function(r){return r.length});if(mob){var flat=[].concat.apply([],rows),tot=flat.reduce(function(a,p){return a+p.w+G},0),T0=tot/6;rows=[[]];var rw=0;flat.forEach(function(p){if(rw>0&&rw+p.w/2>T0){rows.push([]);rw=0}rows[rows.length-1].push(p);rw+=p.w+G})}
-if(!mob)rows.forEach(function(r){r.forEach(function(p){p.w*=.83;p.h*=.83})});var GM=mob?10:30,GY=mob?6:8;function SZ(p){return (mob?12:36)+.06*Math.max(p.w,p.h)}function SB(r){var t=0;r.forEach(function(p,j){t+=SZ(p)+SZ(r[(j+1)%r.length])});return t}
-var S=rows.map(function(r){return r.reduce(function(a,p){return a+p.w},0)}),PW=Math.max.apply(null,rows.map(function(r,ri){return S[ri]+SB(r)+r.length*GM}))*1.1;
+if(!mob)rows.forEach(function(r){r.forEach(function(p){p.w*=.83;p.h*=.83})});var GM=mob?10:20,GY=mob?6:8;function SZ(p){return (mob?12:36)+.06*Math.max(p.w,p.h)}function SB(r){var t=0;r.forEach(function(p,j){t+=SZ(p)+SZ(r[(j+1)%r.length])});return t}
+var S=rows.map(function(r){return r.reduce(function(a,p){return a+p.w},0)}),PW=Math.max.apply(null,rows.map(function(r,ri){return (S[ri]+SB(r)+r.length*GM)*(ri==1?1.08:1)}))*1.0;
 rows.forEach(function(r,ri){var k=Math.max(1,Math.min(1.28,(PW-SB(r)-r.length*GM)/S[ri]));r.forEach(function(p){if(!p._nos){p.w*=k;p.h*=k}});var tw=r.reduce(function(a,q){return a+q.w},0);if(tw+SB(r)+r.length*GM>PW)PW=tw+SB(r)+r.length*GM});
 var aw=PW/Math.max.apply(null,rows.map(function(r){return r.length}));
 var sd=11;function rq(){sd=(sd*9301+49297)%233280;return sd/233280}rows.forEach(function(r,ri){var n=r.length,tw=r.reduce(function(a,q){return a+q.w},0),fr=PW-tw-SB(r),wt=r.map(function(){return .85+rq()*.3}),sw=wt.reduce(function(a,v){return a+v},0),x=PW-rq()*aw;r.forEach(function(p,j){x-=p.w;p.x=x;x-=SZ(p)+SZ(r[(j+1)%n])+fr*wt[j]/sw})});
@@ -2457,8 +2457,8 @@ function ov(p,q,d){var a=SZ(p),b=SZ(q);return Math.min(p.x+p.w+a,q.x+d+q.w+b)-Ma
 var all=[];rows.forEach(function(r,ri){r.forEach(function(p,j){p.ri=ri;p.off=0;all.push(p)})});
 function mh(A){return Math.max.apply(null,A.map(function(q){return q.h+2*SZ(q)}))}
 function need(A,B,f){f=f==null?1:f;var m=-1e9;A.forEach(function(q){B.forEach(function(p){[-PW,0,PW].forEach(function(d){if(ov(p,q,d))m=Math.max(m,q.h/2+p.h/2+((SZ(q)+SZ(p))*.2+GY)*f)})})});return m>-1e8?m:mh(A)/2+mh(B)/2+GY}
-var cy=[0];for(var ri=1;ri<rows.length;ri++)cy[ri]=cy[ri-1]+need(rows[ri-1],rows[ri],ri==2?.1:1);var PH=rows.length>1?cy[rows.length-1]+need(rows[rows.length-1],rows[0]):mh(rows[0])+GY;
-all.forEach(function(p){p.y=cy[p.ri]-p.h/2});
+var UA=mob?20:56;var cy=[0];for(var ri=1;ri<rows.length;ri++)cy[ri]=cy[ri-1]+need(rows[ri-1],rows[ri],ri==2?.1:1)+(ri<=2&&rows.length>2?UA:0);var PH=rows.length>1?cy[rows.length-1]+need(rows[rows.length-1],rows[0],1.5):mh(rows[0])+GY;
+all.forEach(function(p){p.y=cy[p.ri]-p.h/2});if(rows.length>2)rows[1].forEach(function(p,j){p.y+=(j%2?1:-1)*UA*(.7+.3*((j*7)%3)/2)});all.forEach(function(p){if(p._k=='Passover Haggadah'||p._k=='Shirat HaGvura')p.y-=mob?16:48});
 if(false){var fz=1;if(fz<1){all.forEach(function(p){p.x*=fz;p.y*=fz;p.w*=fz;p.h*=fz});PW*=fz;PH*=fz}}
 window._pmPW=PW;window._pmPH=PH};
 function pmBar(){var a=document.getElementById('arch'),lb=a&&a.querySelector('.alb'),v=lb&&lb.querySelector('.acv');var b=lb&&lb.querySelector('.pmbar');if(!lb)return;
